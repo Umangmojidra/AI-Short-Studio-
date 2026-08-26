@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>AI Shorts Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <link rel="stylesheet" href="/assets/preview.css" />
+    <link rel="stylesheet" href="/assets/demo.css" />
+    <link rel="stylesheet" href="/assets/engine.css" />
+    <link rel="stylesheet" href="/assets/video.css" />
+  </head>
+  <body>
+    <main class="shell" id="top">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="AI Shorts Studio home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">AI SHORTS <em>STUDIO</em></span>
+        </a>
+        <span class="beta"><span class="beta-dot" aria-hidden="true"></span>BRIEF → 9:16 → MP4</span>
+      </nav>
+
+      <section id="create-view" class="create-view" aria-labelledby="page-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">A focused creative workflow</p>
+            <h1 id="page-title">Turn information into <span>visual stories.</span></h1>
+            <p class="lede">Give AI your topic and source material. It writes the narrative, designs each scene, renders the artwork, and delivers a narrated vertical short.</p>
+            <ul class="hero-steps" aria-label="How it works">
+              <li><span class="step-index">01</span> Write the story</li>
+              <li><span class="step-index">02</span> Design the scenes</li>
+              <li><span class="step-index">03</span> Render &amp; narrate</li>
+            </ul>
+          </div>
+          <aside class="hero-visual" aria-hidden="true">
+            <div class="filmstrip">
+              <div class="frame frame-1"><span class="frame-tc">00:00</span></div>
+              <div class="frame frame-2"><span class="frame-tc">00:15</span></div>
+              <div class="frame frame-3"><span class="frame-tc">00:30</span></div>
+              <span class="filmstrip-label">STORYBOARD · 9:16</span>
+            </div>
+          </aside>
+        </div>
+
+        <form id="creation-form" class="creator-card">
+          <fieldset class="engine-picker">
+            <legend>Choose your AI engine</legend>
+            <div class="engine-options">
+              <label><input type="radio" name="llm-provider" value="ollama" checked /><span><strong>Local Qwen3</strong><small>Private, runs on this computer</small></span></label>
+              <label><input type="radio" name="llm-provider" value="gemini" /><span><strong>Gemini API</strong><small>Use a Gemini key for this run</small></span></label>
+              <label><input type="radio" name="llm-provider" value="openai_compatible" /><span><strong>Other API</strong><small>OpenAI-compatible provider</small></span></label>
+              <label><input type="radio" name="llm-provider" value="demo" /><span><strong>Demo mode</strong><small>No AI provider required</small></span></label>
+            </div>
+          </fieldset>
+          <div id="api-settings" class="api-settings hidden">
+            <label for="llm-api-key">API key</label><input id="llm-api-key" name="llm-api-key" type="password" autocomplete="off" placeholder="Used only for this request" />
+            <div id="gemini-model-field"><label for="gemini-model">Gemini model</label><input id="gemini-model" name="gemini-model" type="text" value="gemini-3.5-flash-lite" /></div>
+            <div id="custom-api-fields" class="hidden"><label for="llm-base-url">API base URL</label><input id="llm-base-url" name="llm-base-url" type="url" placeholder="https://api.provider.com/v1" /><label for="llm-model">Model name</label><input id="llm-model" name="llm-model" type="text" placeholder="provider/model-name" /></div>
+          </div>
+          <label for="topic">Topic <span>What is your Short about?</span></label>
+          <input id="topic" name="topic" type="text" placeholder="5 unbelievable facts about space" required />
+
+          <label for="information">Video information <span>Optional: add facts, research, notes, or source content</span></label>
+          <textarea id="information" name="information" rows="7" placeholder="Optional — AI researches your topic automatically. Add any facts or context you want it to preserve."></textarea>
+
+          <div class="settings-row">
+            <fieldset>
+              <legend>Duration</legend>
+              <div class="duration-options">
+                <label><input type="radio" name="duration" value="30" /> <span>30s</span></label>
+                <label><input type="radio" name="duration" value="45" checked /> <span>45s</span></label>
+                <label><input type="radio" name="duration" value="60" /> <span>60s</span></label>
+              </div>
+            </fieldset>
+            <label class="style-select" for="visual-style">Visual style
+              <select id="visual-style" name="visual-style">
+                <option>Cinematic</option><option>Documentary</option><option>Photorealistic</option>
+                <option>Dark &amp; Dramatic</option><option>Futuristic</option><option>Minimal</option>
+                <option>Anime</option><option>Historical</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="generate-button" type="submit"><span aria-hidden="true">✦</span> Generate your Short</button>
+          <p class="form-note">Your Hugging Face image model renders each scene in a vertical 9:16 format.</p>
+        </form>
+      </section>
+
+      <section id="progress-view" class="progress-view hidden" aria-live="polite">
+        <p class="eyebrow">AI Shorts Studio</p>
+        <h2>Creating your <span>Short.</span></h2>
+        <p class="progress-subtitle">Writing your story, composing the scenes, and rendering the visual background.</p>
+        <ol id="progress-list" class="progress-list">
+          <li>Researching topic</li><li>Understanding content</li><li>Building narrative</li><li>Creating Story Bible</li>
+          <li>Breaking story into scenes</li><li>Designing visual concepts</li><li>Generating image prompts</li>
+          <li>Checking visual consistency</li><li>Rendering scene artwork</li><li>Preparing narration playback</li>
+        </ol>
+      </section>
+
+      <section id="results-view" class="results-view hidden" aria-labelledby="results-title">
+        <header class="results-header">
+          <div><p class="eyebrow">Your image-prompt package</p><h2 id="results-title">Your Short</h2><p id="results-meta" class="results-meta"></p></div>
+          <div class="result-actions"><button id="copy-all" class="button-secondary">Copy all prompts</button><button id="restart" class="button-quiet">New Short</button></div>
+        </header>
+        <section class="preview-player" aria-label="Narrated visual preview">
+          <div id="preview-stage" class="preview-stage"><div id="preview-empty">Your rendered scenes will play here.</div></div>
+          <div class="preview-controls"><button id="play-preview" class="button-secondary" type="button">▶ Play with narration</button><button id="stop-preview" class="button-quiet" type="button">Stop</button><a id="download-video" class="button-secondary hidden" href="#" download>Download final MP4</a><p id="preview-status">Scene preview ready</p></div>
+        </section>
+        <section id="video-export" class="video-export hidden"><video id="final-video" controls playsinline></video></section>
+        <div id="storyboard" class="storyboard"></div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status">Prompt copied</div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

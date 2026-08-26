@@ -1,0 +1,18 @@
+/* Final MP4 export — framed final cut */
+
+.video-export {
+  position:relative; margin:0 0 30px; padding:22px;
+  border:1px solid var(--line); border-radius:16px;
+  background:linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
+}
+.video-export::before {
+  content:"FINAL CUT · MP4"; position:absolute; top:-11px; left:22px;
+  background:var(--bg); padding:3px 11px; border:1px solid var(--line); border-radius:999px;
+  font:500 .56rem var(--mono); letter-spacing:.15em; color:var(--muted);
+}
+.video-export video {
+  display:block; width:min(100%,380px); margin:auto; aspect-ratio:9/16;
+  background:#000; border-radius:12px; border:1px solid var(--line-strong);
+}
+
+.preview-controls .button-secondary { display:inline-block; text-decoration:none; }

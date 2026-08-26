@@ -1,0 +1,16 @@
+/* Shared utilities + legacy demo toggle (kept for compatibility) */
+
+::selection { background:rgba(243,184,95,.3); color:#fff; }
+
+/* Firefox scrollbar */
+* { scrollbar-color:rgba(240,238,230,.2) transparent; scrollbar-width:thin; }
+/* WebKit scrollbar */
+::-webkit-scrollbar { width:11px; height:11px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(240,238,230,.16); border-radius:99px; border:3px solid transparent; background-clip:content-box; }
+::-webkit-scrollbar-thumb:hover { background:rgba(240,238,230,.28); background-clip:content-box; }
+
+.demo-toggle { display:flex; gap:10px; align-items:flex-start; margin:-4px 0 20px; color:var(--muted); cursor:pointer; font-size:.78rem; line-height:1.45; }
+.demo-toggle input { accent-color:var(--amber); margin-top:4px; }
+.demo-toggle strong { display:block; color:var(--ink); font-size:.82rem; }
+.demo-toggle small { display:block; font-size:.72rem; }

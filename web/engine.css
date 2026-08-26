@@ -1,0 +1,35 @@
+/* Engine picker — selectable provider cards + advanced API panel */
+
+.engine-picker { border:0; padding:0; margin:0 0 24px; }
+.engine-picker legend { margin-bottom:12px; font-size:.82rem; font-weight:700; letter-spacing:-.01em; }
+
+.engine-options { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.engine-options label {
+  display:flex; gap:11px; align-items:flex-start; padding:13px 14px;
+  border:1px solid var(--line-strong); border-radius:11px; cursor:pointer;
+  background:var(--surface-2);
+  transition:border-color .18s, background .18s, box-shadow .18s;
+}
+.engine-options label:hover { border-color:var(--muted); }
+.engine-options label:has(input:checked) {
+  border-color:var(--amber); background:rgba(243,184,95,.08);
+  box-shadow:inset 0 0 0 1px rgba(243,184,95,.45);
+}
+.engine-options label:has(input:focus-visible) { outline:2px solid var(--amber); outline-offset:2px; }
+.engine-options input { accent-color:var(--amber); margin-top:3px; flex:none; }
+.engine-options strong, .engine-options small { display:block; }
+.engine-options strong { font-size:.82rem; transition:color .18s; }
+.engine-options small { color:var(--muted); font-size:.7rem; margin-top:4px; line-height:1.4; }
+/* text cue fallback where :has is unavailable */
+.engine-options input:checked + span strong { color:var(--amber); }
+
+.api-settings {
+  margin:-4px 0 22px; padding:16px 18px;
+  border:1px dashed var(--line-strong); border-radius:11px;
+  background:rgba(70,200,189,.045);
+}
+.api-settings label { display:block; font-size:.78rem; font-weight:700; margin:14px 0 6px; }
+.api-settings label:first-child { margin-top:0; }
+.api-settings input { padding:11px; }
+
+@media (max-width:560px) { .engine-options { grid-template-columns:1fr; } }

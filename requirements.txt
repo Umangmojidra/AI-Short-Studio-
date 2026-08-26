@@ -1,0 +1,30 @@
+# Runtime dependencies only - what the CLI actually needs to run.
+# For test/lint tooling, see requirements-dev.txt.
+#
+# Pinned to exact versions (not >=) for reproducible installs.
+# To upgrade deliberately: bump the version below, run `pip install -r
+# requirements.txt`, then `pytest tests/` before committing the change.
+#
+# Requires Python 3.9+ (uses PEP 585 builtin generics, e.g. dict[str, list[str]]).
+#
+# Phases 0-2 call an LLM through utils/llm_client.py, which supports two
+# interchangeable backends (see .env.example, LLM_BACKEND):
+#   - gemini (default): hosted, via Google's Gemini API free tier.
+#     No local install needed - google-genai below is the SDK.
+#   - ollama: local, via a local Ollama server. Uses only the stdlib's
+#     urllib - no extra package needed, but you must install Ollama itself
+#     separately (https://ollama.com) and pull a model.
+
+pydantic==2.13.4
+python-dotenv==1.2.2
+google-genai==2.16.0
+fastapi==0.115.6
+uvicorn==0.34.0
+
+# Phase 4 (phase4-images) calls an image-generation backend through
+# utils/image_client.py over plain HTTP (both the pollinations and comfyui
+# backends use requests - no SDK needed for either).
+requests==2.33.1
+huggingface-hub==1.7.2
+Pillow==12.1.1
+edge-tts==7.2.7

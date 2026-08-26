@@ -1,0 +1,60 @@
+{
+  "_comment": "Minimal SD1.5-style txt2img graph in ComfyUI's API format. Copy this file to comfyui_workflow.api.json (or set COMFYUI_WORKFLOW_FILE to wherever you save it), then change ckpt_name below to a checkpoint you actually have installed in ComfyUI/models/checkpoints. utils/image_client.py fills node '6' (positive text), node '7' (negative text), node '5' (width/height), and node '3' (seed) automatically by class_type - you don't need to touch those fields.",
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 0,
+      "steps": 20,
+      "cfg": 7.0,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1.0,
+      "model": ["4", 0],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["5", 0]
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "REPLACE_WITH_YOUR_CHECKPOINT_FILENAME.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 768,
+      "height": 1344,
+      "batch_size": 1
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "positive prompt placeholder - overwritten automatically",
+      "clip": ["4", 1]
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "negative prompt placeholder - overwritten automatically",
+      "clip": ["4", 1]
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "scene",
+      "images": ["8", 0]
+    }
+  }
+}
